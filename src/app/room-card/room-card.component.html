@@ -1,0 +1,37 @@
+<div class="card p-3 shadow-sm position-relative h-100 room-card d-flex flex-column"
+     [class.booked]="!room.available">
+
+  <!-- BOOKED Badge -->
+  <span *ngIf="!room.available" 
+        class="position-absolute top-0 end-0 m-2 px-3 py-1 rounded-pill text-white"
+        style="background: linear-gradient(135deg, #ff5f6d, #ffc371);
+               font-weight: 600;
+               box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+    BOOKED
+  </span>
+
+
+  <!-- Room Details -->
+  <h5 class="fw-bold mb-2">Room {{ room.name }}</h5>
+
+  <p class="mb-1">
+    <i class="bi bi-door-open me-1"></i> Type: <strong>{{ room.type }}</strong>
+  </p>
+  <p class="mb-1">
+    <i class="bi bi-cash-stack me-1"></i> Price: <strong>RM {{ room.price }}</strong>
+  </p>
+  <p class="mb-3">
+    <i class="bi bi-circle-fill me-1"
+       [class.text-success]="room.available"
+       [class.text-danger]="!room.available"></i>
+    Status: <strong>{{ room.available ? 'Available' : 'Booked' }}</strong>
+  </p>
+
+  <!-- Book Button -->
+  <button class="btn btn-primary w-100 mt-auto"
+          [disabled]="!room.available"
+          (click)="bookRoom.emit(room)">
+    Book
+  </button>
+</div>
+
